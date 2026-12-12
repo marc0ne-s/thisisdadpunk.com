@@ -87,7 +87,7 @@
 /* --- BADGE --- */
 .badge {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   padding: 0.2rem 0.55rem;
   text-transform: uppercase;
@@ -130,7 +130,7 @@
 }
 .project-card__tag {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--color-olive-dark);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -139,7 +139,7 @@
 /* --- CARD LINK / EXPAND --- */
 .project-card__link {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--color-orange);
   text-transform: uppercase;
   letter-spacing: 0.15em;

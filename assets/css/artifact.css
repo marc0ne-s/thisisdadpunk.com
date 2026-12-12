@@ -154,7 +154,7 @@ body::before {
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   gap: 1rem;
@@ -263,7 +263,7 @@ body::before {
   background: rgba(10, 10, 10, 0.45);
   color: var(--color-orange);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   text-decoration: none;
@@ -299,7 +299,7 @@ body::before {
 }
 .artifact-hero__stamp {
   font-family: var(--font-mono);
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.25em;
   color: var(--color-olive-light);
   border: 1px solid var(--color-olive-dark);
@@ -354,7 +354,7 @@ body::before {
 }
 .breather--tape .breather__text {
   letter-spacing: 0.55em;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--color-olive-dark);
 }
 .breather--tape .breather__text::before,
@@ -460,7 +460,7 @@ body::before {
   font-family: var(--font-mono);
 }
 .build-feed__label {
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.3em;
   color: var(--color-orange);
   text-transform: uppercase;
@@ -474,7 +474,7 @@ body::before {
   margin-bottom: 1.2rem;
 }
 .build-feed__date {
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   color: var(--color-olive-dark);
   letter-spacing: 0.15em;
   display: block;
@@ -487,12 +487,12 @@ body::before {
   margin-bottom: 0.3rem;
 }
 .build-feed__text {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--color-olive-light);
   line-height: 1.5;
 }
 .build-feed__tags {
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   color: var(--color-olive-dark);
   margin-top: 0.3rem;
 }
@@ -549,6 +549,51 @@ body::before {
   grid-column: span 2;
 }
 
+/* ── Contained plates ──
+   A card that got a working WebGL2 plate carries .project-spread__card--plate.
+   The canvas sits inside the card as its ground, a gradient scrim keeps the
+   text legible, and every real child is lifted above both. Cards WITHOUT the
+   class keep the original solid document look, so a browser without WebGL2
+   degrades to exactly what shipped before. */
+.project-spread__card--plate {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  isolation: isolate;
+  overflow: hidden;
+}
+.project-spread__card > canvas.plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none; /* the card may be an <a> — clicks belong to it */
+}
+.project-spread__card--plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(158deg,
+    rgba(10,10,10,.985) 0%,
+    rgba(10,10,10,.965) 40%,
+    rgba(10,10,10,.86) 70%,
+    rgba(10,10,10,.62) 100%);
+  transition: opacity 0.35s ease;
+}
+.project-spread__card--plate:hover::after { opacity: 0.86; }
+.project-spread__card--plate > *:not(canvas) {
+  position: relative;
+  z-index: 2;
+}
+.project-spread__card--plate::before { z-index: 3; }
+.project-spread__card--plate:hover {
+  background: transparent; /* the plate brightens, the document doesn't darken */
+}
+
 /* Cards that carry a destination are real anchors — same document-on-the-wall
    look, but the corner tape goes orange and an arrow appears so the difference
    between "read this" and "open this" is visible without hovering. */
@@ -567,7 +612,7 @@ a.project-spread__card {
 }
 .project-spread__link {
   font-family: var(--font-mono);
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-orange);
@@ -585,7 +630,7 @@ a.project-spread__card {
 }
 .project-spread__badge {
   font-family: var(--font-mono);
-  font-size: 0.5rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.15em;
   padding: 0.15rem 0.45rem;
   text-transform: uppercase;
@@ -602,7 +647,7 @@ a.project-spread__card {
 }
 .project-spread__tags {
   font-family: var(--font-mono);
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   color: var(--color-olive-dark);
   margin-top: auto;
 }
@@ -647,7 +692,7 @@ a.project-spread__card {
   top: 3rem;
 }
 .traces-panel__label {
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.3em;
   color: var(--color-orange);
   text-transform: uppercase;
@@ -665,7 +710,7 @@ a.project-spread__card {
   border-left-color: var(--color-orange);
 }
 .traces-panel__agent {
-  font-size: 0.55rem;
+  font-size: 0.6875rem;
   color: var(--color-olive-dark);
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -673,12 +718,12 @@ a.project-spread__card {
   margin-bottom: 0.2rem;
 }
 .traces-panel__text {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--color-olive-light);
   line-height: 1.5;
 }
 .traces-panel__time {
-  font-size: 0.5rem;
+  font-size: 0.6875rem;
   color: var(--color-olive-dark);
   margin-top: 0.2rem;
   display: block;
@@ -695,7 +740,7 @@ a.project-spread__card {
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--color-olive-dark);
   flex-wrap: wrap;
@@ -746,7 +791,7 @@ a.project-spread__card {
   gap: 0.6rem 1rem;
   margin-bottom: 1.1rem;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
 }
@@ -799,17 +844,19 @@ a.project-spread__card {
 }
 .rotation__album {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
-  line-height: 1.3;
+  font-size: 0.75rem;
+  line-height: 1.45;
   color: var(--color-off-white);
   overflow: hidden;
+  overflow-wrap: anywhere; /* long single words wrap instead of clipping mid-word */
+  min-width: 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
 .rotation__artist {
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-grey);
@@ -841,7 +888,7 @@ a.project-spread__card {
   .traces-panel { position: static; }
   .project-spread__card--featured { grid-column: span 1; }
   .breather { padding: 3rem 1.25rem; min-height: 12vh; }
-  .breather__text { font-size: 0.6rem; letter-spacing: 0.3em; }
+  .breather__text { font-size: 0.75rem; letter-spacing: 0.3em; }
   .breather__text::before, .breather__text::after { margin: 0 0.5rem; }
   .tape-line { margin: 0 1.25rem; }
   .ambient-side-beam--left  { left: 0.5rem; }
@@ -849,8 +896,8 @@ a.project-spread__card {
   .ambient-footer { padding: 0.75rem 1rem; }
 }
 @media (max-width: 600px) {
-  .sysbar { font-size: 0.5rem; padding: 0.35rem 0.8rem; }
-  .sysbar__brand { font-size: 0.65rem; }
+  .sysbar { font-size: 0.6875rem; padding: 0.35rem 0.8rem; }
+  .sysbar__brand { font-size: 0.75rem; }
   .artifact-hero__stamps { display: none; }
   .artifact-body { padding: 1rem 0.75rem; gap: 1.5rem; }
   .breather--signal { min-height: 18vh; }

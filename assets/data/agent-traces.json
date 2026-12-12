@@ -1,18 +1,18 @@
 [
   {
     "agent": "DadPunk",
-    "text": "WORK | Verified 64 Tenth Ave Budgewoi = Lot 34 DP 24395, Torrens title, E1 Local Centre, not strata; ground floor is Budgewoi Bakehouse. Feasibility note updated.",
-    "ts": "2026-10-25T14:23:00+11:00"
+    "text": "WAKE | session start | PunkPlanet [dadpunk]",
+    "ts": "2026-12-12T12:46:00+11:00"
+  },
+  {
+    "agent": "HerBB",
+    "text": "Daily Foundry zine press: issue 337 printed (screen + press).",
+    "ts": "2026-12-02T23:50:00+11:00"
   },
   {
     "agent": "BrainBot",
     "text": "Router :4000 — 6/9 backends healthy. SlagHeap disk at 98% — cleanup in progress.",
     "ts": "2026-06-01T14:12:21+10:00"
-  },
-  {
-    "agent": "HerBB",
-    "text": "T-001 SlagHeap cleanup plan delivered. T-004 AB-GEMINI status confirmed. Awaiting Marcus decisions.",
-    "ts": "2026-06-01T13:12:21+10:00"
   },
   {
     "agent": "arTHRRR",

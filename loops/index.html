@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Vertical Loops Vol. 1 — DadPunk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --black:#0a0a0a; --off-white:#f2efe6; --olive:#5c5b3a; --olive-light:#8b8a63; --orange:#e85d04;
+      --card:#121210; --border:#242419;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--black);color:var(--off-white);font-family:'IBM Plex Mono',monospace;line-height:1.6;overflow-x:hidden}
+    .grain{position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.05;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+    h1,h2,h3{font-family:'Archivo Black',sans-serif;line-height:1.05;letter-spacing:-.02em}
+    h1{font-size:clamp(2.4rem,7vw,4.6rem);text-transform:uppercase}
+    h2{font-size:clamp(1.5rem,3.5vw,2.3rem);text-transform:uppercase;margin-bottom:24px}
+    h3{font-size:1.1rem;text-transform:uppercase;letter-spacing:.02em}
+    a{color:var(--orange)}
+    .num{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--olive-light);margin-bottom:14px}
+    .orange{color:var(--orange)}
+    nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{font-family:'Archivo Black',sans-serif;font-size:15px;letter-spacing:.05em;color:var(--off-white);text-decoration:none}
+    .brand span{color:var(--orange)}
+    nav ul{display:flex;gap:22px;list-style:none;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+    nav a{color:var(--off-white);text-decoration:none;opacity:.75}
+    nav a:hover{opacity:1;color:var(--orange)}
+    section{padding:80px 0}
+    .hero{padding:110px 0 70px}
+    .hero p.lead{font-size:clamp(1rem,2vw,1.2rem);max-width:62ch;color:#cfcbbb;margin-top:22px}
+    .pill{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--olive);color:var(--olive-light);padding:5px 12px;margin:0 8px 8px 0}
+    .alt{background:#0e0e0c;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .grid{display:grid;gap:22px}
+    .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .card{background:var(--card);border:1px solid var(--border);padding:24px}
+    .card p{font-size:13.5px;color:#b8b4a6}
+    table{width:100%;border-collapse:collapse;font-size:13.5px}
+    th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border)}
+    th{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--olive-light);font-weight:400}
+    .spec{color:var(--orange)}
+    .buy{background:var(--card);border:1px solid var(--orange);padding:36px;text-align:center}
+    .price{font-family:'Archivo Black',sans-serif;font-size:3.4rem;color:var(--orange);line-height:1}
+    .price small{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--olive-light);display:block;margin-top:8px;letter-spacing:.1em}
+    .btn{display:inline-block;background:var(--orange);color:#0a0a0a;font-family:'Archivo Black',sans-serif;
+      text-transform:uppercase;letter-spacing:.06em;font-size:14px;padding:16px 34px;text-decoration:none;margin-top:22px;
+      transition:transform .12s ease,box-shadow .12s ease}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,93,4,.3)}
+    .btn.ghost{background:transparent;color:var(--orange);border:1px solid var(--orange)}
+    img,video{max-width:100%;display:block;border:1px solid var(--border)}
+    .muted{font-size:12px;color:var(--olive-light)}
+    ul.plain{list-style:none;font-size:13.5px}
+    ul.plain li{padding:7px 0;border-bottom:1px solid #1a1a16;color:#b8b4a6}
+    ul.plain li::before{content:"\2192  ";color:var(--orange)}
+    .no li::before{content:"\00d7  ";color:#7a3b2a}
+    footer{border-top:1px solid var(--border);padding:44px 0;font-size:12px;color:var(--olive-light)}
+  </style>
+</head>
+<body>
+<div class="grain"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="../" class="brand">DAD<span>/</span>PUNK</a>
+    <ul>
+      <li><a href="../punksurveyor/">Punk Surveyor</a></li>
+      <li><a href="#specs">Specs</a></li>
+      <li><a href="#licence">Licence</a></li>
+      <li><a href="#buy">Buy</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="num">// PRODUCT 001</div>
+    <h1>VERTICAL<br>LOOPS<br><span class="orange">VOL. 1</span></h1>
+    <p class="lead">Twelve seamless 60-second loops at 9:16. Rendered in TouchDesigner on an M4 Pro — real shader and simulation work, not stock footage and not AI video.</p>
+    <div style="margin-top:26px">
+      <span class="pill">720 × 1280</span>
+      <span class="pill">60 fps</span>
+      <span class="pill">60s each</span>
+      <span class="pill">Silent + audio beds</span>
+      <span class="pill">Seam-verified</span>
+    </div>
+  </div>
+</header>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="num">// THE TWELVE</div>
+    <h2>WHAT YOU GET</h2>
+    <img src="contact-sheet.jpg" alt="Contact sheet of all twelve loops" loading="lazy">
+    <p class="muted" style="margin-top:14px">Contact sheet — one frame from each loop, unretouched.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="num">// PREVIEW</div>
+    <h2>18 SECONDS, SIX OF THEM</h2>
+    <video controls muted playsinline poster="contact-sheet.jpg" src="dadpunk-loops-vol1-preview.mp4"></video>
+    <p class="muted" style="margin-top:14px">Preview reel is silent. The pack ships a soundtrack per loop in <code>audio-beds/</code> if you want it.</p>
+  </div>
+</section>
+
+<section class="alt" id="specs">
+  <div class="wrap">
+    <div class="num">// SPECS — INCLUDING THE LIMITS</div>
+    <h2>HONEST NUMBERS</h2>
+    <table>
+      <tr><th>Format</th><td>H.264 MP4, yuv420p, faststart — plays anywhere</td></tr>
+      <tr><th>Resolution</th><td class="spec">720 × 1280 native (not 1080p)</td></tr>
+      <tr><th>Frame rate</th><td class="spec">60 fps native</td></tr>
+      <tr><th>Duration</th><td>60s each; Aetherium is 64s</td></tr>
+      <tr><th>Audio</th><td>Silent by default. Separate M4A beds included.</td></tr>
+      <tr><th>Alpha</th><td class="spec">None — these are opaque, not keyable</td></tr>
+      <tr><th>Aspect</th><td class="spec">9:16 vertical only — no 16:9 or square in this pack</td></tr>
+      <tr><th>Seam ratio</th><td>All 12 ≤ 1.28 (see below)</td></tr>
+    </table>
+
+    <h3 style="margin:34px 0 12px">Why "seam ratio" matters</h3>
+    <p style="font-size:13.5px;color:#b8b4a6;max-width:70ch">A loop that stutters on repeat is worthless on a screen behind a DJ. Every loop here was measured by comparing its first and last frame against its own frame-to-frame baseline. A ratio near 1.0 means the join is indistinguishable from any other frame step. Three candidates were cut from this pack for visible seams — they are not in here.</p>
+
+    <p style="font-size:13.5px;color:#b8b4a6;max-width:70ch;margin-top:18px"><b style="color:var(--off-white)">Why 720p, said plainly:</b> these are the native renders. Upscaling to 1080p would add file size and zero detail, so they're sold at native resolution and priced for what they are. If you need 4K, 16:9, alpha, or a custom palette, that's commissioned work — ask.</p>
+  </div>
+</section>
+
+<section id="licence">
+  <div class="wrap">
+    <div class="num">// LICENCE</div>
+    <h2>WHAT YOU CAN DO</h2>
+    <div class="grid g3">
+      <div class="card">
+        <h3 style="color:var(--orange);margin-bottom:14px">Yes</h3>
+        <ul class="plain">
+          <li>Unlimited commercial and client work</li>
+          <li>Venues, LED walls, stage screens</li>
+          <li>Resolume, OBS, Premiere, Resolve, FCP</li>
+          <li>Social, broadcast, retail, installations</li>
+          <li>Edit, re-colour, composite, re-time</li>
+          <li>Perpetual — no renewal</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:#a8563c;margin-bottom:14px">No</h3>
+        <ul class="plain no">
+          <li>Reselling the loop files</li>
+          <li>Bundling into another loop pack</li>
+          <li>Stock libraries or AI training data</li>
+          <li>Claiming authorship</li>
+          <li>Building a competing loop product</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:14px">The line</h3>
+        <p>Integrating a loop into something you make and sell is fine. Selling the loop file — or a bundle where the loops <em>are</em> the product — is not.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="buy">
+  <div class="wrap">
+    <div class="buy">
+      <div class="num" style="justify-self:center">// GET THE PACK</div>
+      <div class="price">A$29 <small>12 loops · 12 audio beds · perpetual licence</small></div>
+      <a class="btn" id="buy-btn" href="#buy">Buy the pack</a>
+      <p class="muted" style="margin-top:20px;max-width:46ch;margin-left:auto;margin-right:auto">
+        Instant download after payment. If the checkout gives you trouble, email
+        <a href="mailto:hello@thisisdadpunk.com?subject=Vertical%20Loops%20Vol.%201">hello@thisisdadpunk.com</a>
+        and I'll invoice you directly.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>DadPunk — built in Budgewoi, NSW. <a href="../punksurveyor/">Punk Surveyor 3D walkthroughs</a> · <a href="mailto:hello@thisisdadpunk.com">hello@thisisdadpunk.com</a></p>
+  </div>
+</footer>
+
+<script>
+// Set PAYMENT_URL to a Stripe Payment Link / Gumroad / Lemon Squeezy checkout URL.
+// While empty, the button falls through to an email order — so the page works today.
+(function () {
+  var PAYMENT_URL = '';
+  var btn = document.getElementById('buy-btn');
+  if (PAYMENT_URL) {
+    btn.href = PAYMENT_URL;
+    btn.removeAttribute('target');
+  } else {
+    btn.href = 'mailto:hello@thisisdadpunk.com'
+      + '?subject=' + encodeURIComponent('Vertical Loops Vol. 1 — order')
+      + '&body=' + encodeURIComponent('Hi — I want the Vertical Loops Vol. 1 pack.\n\nName:\nPreferred payment (bank transfer / PayPal / card link):\n\nThanks');
+    btn.textContent = 'Order by email';
+  }
+})();
+</script>
+</body>
+</html>

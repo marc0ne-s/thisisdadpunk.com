@@ -1,0 +1,85 @@
+{
+  "source": "tiktok profile enumeration (yt-dlp) + instagram oEmbed gate",
+  "updated": "2026-12-12T06:48:17Z",
+  "tiktok": {
+    "handle": "@dadpunktv",
+    "profile": "https://www.tiktok.com/@dadpunktv",
+    "posts": [
+      {
+        "id": "7718239763118968082",
+        "url": "https://www.tiktok.com/@dadpunktv/video/7718239763118968082",
+        "embed": "https://www.tiktok.com/player/v1/7718239763118968082",
+        "width": 325,
+        "height": 578,
+        "label": "loop",
+        "published": "2026-12-12T00:00:00Z"
+      },
+      {
+        "id": "7717446480038006024",
+        "url": "https://www.tiktok.com/@dadpunktv/video/7717446480038006024",
+        "embed": "https://www.tiktok.com/player/v1/7717446480038006024",
+        "width": 325,
+        "height": 578,
+        "label": "loop · audioreactive · gold",
+        "published": "2026-12-09T00:00:00Z"
+      },
+      {
+        "id": "7717093781354368263",
+        "url": "https://www.tiktok.com/@dadpunktv/video/7717093781354368263",
+        "embed": "https://www.tiktok.com/player/v1/7717093781354368263",
+        "width": 325,
+        "height": 578,
+        "label": "loop · audioreactive · flowers",
+        "published": "2026-12-09T00:00:00Z"
+      },
+      {
+        "id": "7716820053311622418",
+        "url": "https://www.tiktok.com/@dadpunktv/video/7716820053311622418",
+        "embed": "https://www.tiktok.com/player/v1/7716820053311622418",
+        "width": 325,
+        "height": 578,
+        "label": "snow · loop",
+        "published": "2026-12-08T00:00:00Z"
+      },
+      {
+        "id": "7716180646523112722",
+        "url": "https://www.tiktok.com/@dadpunktv/video/7716180646523112722",
+        "embed": "https://www.tiktok.com/player/v1/7716180646523112722",
+        "width": 325,
+        "height": 578,
+        "label": "silk · sculpture · audioreactive",
+        "published": "2026-12-06T00:00:00Z"
+      },
+      {
+        "id": "7716167006604496135",
+        "url": "https://www.tiktok.com/@dadpunktv/video/7716167006604496135",
+        "embed": "https://www.tiktok.com/player/v1/7716167006604496135",
+        "width": 325,
+        "height": 578,
+        "label": "audioreactive · monolith",
+        "published": "2026-12-06T00:00:00Z"
+      }
+    ]
+  },
+  "instagram": {
+    "handle": "@dadpunktv",
+    "profile": "https://www.instagram.com/dadpunktv/",
+    "posts": [
+      {
+        "code": "DfHDqk2TmFI",
+        "url": "https://www.instagram.com/reel/DfHDqk2TmFI",
+        "label": "Mapping run — SynthRiders"
+      },
+      {
+        "code": "DfHFGDzTAAd",
+        "url": "https://www.instagram.com/reel/DfHFGDzTAAd",
+        "label": "First play — in-VR capture"
+      }
+    ]
+  },
+  "dropped": [],
+  "counts": {
+    "tiktok": 6,
+    "instagram": 2
+  }
+}
