@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <title>Contact — Punk Surveyor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -35,7 +36,8 @@
     <div class="container">
       <div class="grid grid-2" style="gap: 64px;">
         <div>
-          <form action="mailto:hello@dadpunk.xyz" method="post" enctype="text/plain">
+          <form id="enquiry" method="POST">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0;">
             <div>
               <label>Your name</label>
               <input type="text" name="name" required placeholder="Marcus Sullivan">
@@ -80,18 +82,141 @@
               <textarea name="notes" rows="4" placeholder="Listing agent? Tenant in place? Specific deliverable dates? Drone needed? Multiple rooms?"></textarea>
             </div>
             <div>
-              <button type="submit" class="btn">Send →</button>
+              <button type="submit" class="btn" id="enquiry-send">Send →</button>
             </div>
-            <p style="font-size: 11px; color: var(--olive-light); margin-top: 16px; margin-bottom: 0;">This opens your mail client with the form pre-filled. Or DM <a href="#">@BigDaddyPunk_bot</a> on Telegram. Or just call/email — details below.</p>
+            <p id="enquiry-status" role="status" aria-live="polite" style="font-size: 12px; color: var(--orange); margin: 12px 0 0; min-height: 1em;"></p>
+            <p style="font-size: 11px; color: var(--olive-light); margin-top: 16px; margin-bottom: 0;">Goes straight to my inbox. No account, no newsletter, no CRM. Or DM <a href="https://t.me/BigDaddyPunk_bot" target="_blank" rel="noopener">@BigDaddyPunk_bot</a> on Telegram — usually fastest.</p>
           </form>
+
+          <div id="enquiry-fallback" style="display:none; margin-top: 24px; padding: 20px; border: 1px solid var(--orange); border-left-width: 4px;">
+            <p style="margin-bottom: 12px;"><b style="color: var(--off-white);">Send it the direct way.</b><br>The form couldn't reach the mailbox on its own. Your message is below — copy it and send it by email or Telegram. Nothing is lost.</p>
+            <textarea id="enquiry-payload" rows="9" readonly style="width: 100%; font-family: 'IBM Plex Mono', monospace; font-size: 12px; background: var(--black); color: var(--off-white); border: 1px solid var(--olive); padding: 12px; margin-bottom: 12px;"></textarea>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn" id="enquiry-copy">Copy message</button>
+              <a class="btn" id="enquiry-mailto" href="mailto:hello@thisisdadpunk.com">Open in email</a>
+              <a class="btn" href="https://t.me/BigDaddyPunk_bot" target="_blank" rel="noopener">Telegram</a>
+            </div>
+          </div>
+
+          <script>
+          (function () {
+            // Drop a real form endpoint here (Formspree, Web3Forms, Cloudflare Worker)
+            // and the form will POST silently instead of composing an email. Leave it
+            // empty and the mailto path below handles every submission.
+            var ENDPOINT = '';
+            var SEND_TIMEOUT_MS = 8000;
+            var form = document.getElementById('enquiry');
+            var statusEl = document.getElementById('enquiry-status');
+            var sendBtn = document.getElementById('enquiry-send');
+            var fallback = document.getElementById('enquiry-fallback');
+            var payload = document.getElementById('enquiry-payload');
+            var mailtoEl = document.getElementById('enquiry-mailto');
+            var copyBtn = document.getElementById('enquiry-copy');
+            var nameEl = form.querySelector('[name="name"]');
+
+            function enquirerName() {
+              return (nameEl && nameEl.value) ? nameEl.value : 'new';
+            }
+
+            var LABELS = {
+              name: 'Name', email: 'Email', phone: 'Phone',
+              space_type: 'Type of space', address: 'Address / suburb',
+              size: 'Approximate size', notes: 'Notes'
+            };
+
+            function compose(fd) {
+              var out = ['New Punk Surveyor enquiry', ''];
+              fd.forEach(function (v, k) {
+                if (k.charAt(0) === '_' || !v) return;
+                out.push((LABELS[k] || k) + ': ' + v);
+              });
+              return out.join('\n');
+            }
+
+            function showFallback(text, autoOpen) {
+              payload.value = text;
+              mailtoEl.href = 'mailto:hello@thisisdadpunk.com'
+                + '?subject=' + encodeURIComponent('Punk Surveyor enquiry — ' + enquirerName())
+                + '&body=' + encodeURIComponent(text);
+              fallback.style.display = 'block';
+              statusEl.textContent = autoOpen
+                ? 'Your mail app should have opened with the message ready to send. If it didn\'t, use the options below.'
+                : 'Use one of the options below to send this.';
+              sendBtn.disabled = false;
+              sendBtn.textContent = 'Send →';
+              if (autoOpen) {
+                try { window.location.href = mailtoEl.href; } catch (err) { /* panel is the fallback */ }
+              }
+            }
+
+            copyBtn.addEventListener('click', function () {
+              var done = function () { copyBtn.textContent = 'Copied ✓'; };
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(payload.value).then(done, function () {
+                  payload.select(); copyBtn.textContent = 'Press ⌘C / Ctrl-C';
+                });
+              } else {
+                payload.select(); copyBtn.textContent = 'Press ⌘C / Ctrl-C';
+              }
+            });
+
+            form.addEventListener('submit', function (e) {
+              e.preventDefault();
+              if (!form.reportValidity()) return;
+
+              var fd = new FormData(form);
+              var text = compose(fd);
+              sendBtn.disabled = true;
+              sendBtn.textContent = 'Sending…';
+              statusEl.textContent = '';
+
+              // No endpoint configured: compose the enquiry and hand it to the
+              // visitor's mail app. Never hangs, never drops the message.
+              if (!ENDPOINT) {
+                showFallback(text, true);
+                return;
+              }
+
+              var body = new FormData();
+              fd.forEach(function (v, k) {
+                if (k.charAt(0) === '_' || !v) return;
+                body.append(k, v);
+              });
+              body.append('_subject', 'Punk Surveyor enquiry — ' + enquirerName());
+
+              var ctrl = ('AbortController' in window) ? new AbortController() : null;
+              var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, SEND_TIMEOUT_MS) : null;
+
+              fetch(ENDPOINT, {
+                method: 'POST',
+                body: body,
+                headers: { 'Accept': 'application/json' },
+                signal: ctrl ? ctrl.signal : undefined
+              }).then(function (res) {
+                return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+              }).then(function (r) {
+                if (timer) clearTimeout(timer);
+                if (!r.ok || String(r.data.success) === 'false') throw new Error('send failed');
+                form.innerHTML =
+                  '<h3 style="color: var(--orange); margin-bottom: 12px;">Got it.</h3>' +
+                  '<p>Your enquiry is in my inbox. I usually reply within 24 hours, often same day.</p>' +
+                  '<p>Want it faster? DM <a href="https://t.me/BigDaddyPunk_bot" target="_blank" rel="noopener">@BigDaddyPunk_bot</a> on Telegram.</p>';
+                statusEl.textContent = '';
+              }).catch(function () {
+                if (timer) clearTimeout(timer);
+                showFallback(text, true);
+              });
+            });
+          })();
+          </script>
         </div>
         <div>
           <h3 style="color: var(--orange); margin-bottom: 16px;">Or just talk to me directly</h3>
           <p><b style="color: var(--off-white);">Telegram</b> · @BigDaddyPunk_bot (fastest)</p>
-          <p><b style="color: var(--off-white);">Email</b> · hello@dadpunk.xyz</p>
+          <p><b style="color: var(--off-white);">Email</b> · hello@thisisdadpunk.com</p>
           <p><b style="color: var(--off-white);">SMS / WhatsApp</b> · on request (give me a day to set up the WA business number)</p>
           <p style="margin-top: 32px;"><b style="color: var(--off-white);">Service area</b><br>Budgewoi (home base) · Central Coast (no travel fee) · Sydney &amp; Hunter (travel fee, negotiable for multi-job days)</p>
-          <p><b style="color: var(--off-white);">Response time</b><br>Within 24 hours, often same day. If you don't hear back, check your spam folder or ping me on Telegram — sometimes the form goes missing.</p>
+          <p><b style="color: var(--off-white);">Response time</b><br>Within 24 hours, often same day. If you don't hear back, ping me on Telegram — and check your spam folder in case my reply landed there.</p>
           <h3 style="color: var(--orange); margin-top: 32px; margin-bottom: 12px;">FAQ</h3>
           <p><b style="color: var(--off-white);">Can I see a real example first?</b><br>Yes — the demo on <a href="proof.html">the proof page</a> is a real space.</p>
           <p><b style="color: var(--off-white);">Do you work with renters / tenants in place?</b><br>Yes, with a quick chat about timing. We work around people, not through them.</p>
