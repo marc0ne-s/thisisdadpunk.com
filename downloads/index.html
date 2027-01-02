@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>DOWNLOADS — DADPUNK</title>
+<meta name="description" content="Source of the now-playing visualiser: a zine print in TouchDesigner that paints the album art it's playing. Free, MIT, no installer.">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --off-white: #e8e4de;
+    --orange: #e85d04;
+    --olive: #8a8960;
+    --dim: #9a968e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    line-height: 1.6;
+    padding: 4rem 1.5rem 6rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: -50%;
+    width: 200%; height: 200%;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 0.9s steps(4) infinite;
+  }
+  @keyframes grain {
+    0% { transform: translate(0,0); } 25% { transform: translate(-2%,1%); }
+    50% { transform: translate(1%,-2%); } 75% { transform: translate(-1%,-1%); }
+    100% { transform: translate(0,0); }
+  }
+  .wrap { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
+  a { color: var(--orange); }
+  .kicker { color: var(--olive); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; }
+  h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); letter-spacing: -0.02em; margin: 0.4rem 0 0.2rem; }
+  h1 span { color: var(--orange); }
+  .sub { color: var(--dim); margin-bottom: 3rem; font-size: 0.95rem; }
+  .item {
+    border: 1px solid #242424;
+    border-top: 3px solid var(--orange);
+    padding: 1.75rem;
+    margin-bottom: 2.5rem;
+    background: rgba(255,255,255,0.015);
+  }
+  .item h2 { font-size: 1.25rem; letter-spacing: -0.01em; }
+  .meta { color: var(--olive); font-size: 0.8rem; margin: 0.35rem 0 1.1rem; }
+  .item p { margin-bottom: 0.9rem; font-size: 0.94rem; }
+  .btn {
+    display: inline-block;
+    margin: 0.6rem 0 1.2rem;
+    padding: 0.85rem 1.6rem;
+    background: var(--orange);
+    color: var(--black);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border: 2px solid var(--orange);
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn:hover { background: transparent; color: var(--orange); }
+  .check { font-size: 0.72rem; color: var(--dim); word-break: break-all; }
+  .check strong { color: var(--olive); }
+  h3 { font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive); margin: 1.6rem 0 0.6rem; }
+  ul { list-style: none; }
+  li { padding-left: 1.1rem; position: relative; font-size: 0.92rem; margin-bottom: 0.45rem; }
+  li::before { content: '—'; position: absolute; left: 0; color: var(--orange); }
+  .note { border-left: 2px solid var(--olive); padding-left: 1rem; color: var(--dim); font-size: 0.88rem; margin: 1.6rem 0; }
+  footer { color: #6a675f; font-size: 0.8rem; border-top: 1px solid #1e1e1e; padding-top: 1.5rem; margin-top: 3rem; }
+  footer a { color: var(--olive); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">dadpunk / downloads</div>
+  <h1>TAKE THE <span>SOURCE</span></h1>
+  <p class="sub">Things built here, handed over as they are. No accounts, no paywall, no installer.</p>
+
+  <div class="item">
+    <h2>Now-Playing Visualiser</h2>
+    <div class="meta">v1.0 · 1.5 MB · ZIP · MIT for the code</div>
+
+    <p>A zine print that paints the album art it's playing. TouchDesigner does the visual,
+    a local StreamDiffusion lane does the repaint, Apple Music supplies the sleeve. The
+    audio drives the print medium, the halftone screen, the displacement warp and — the
+    part I care about — the generation itself: the step noise and the denoise window.</p>
+
+    <p>It's the actual working rig, published as source. <strong>It is not an installer</strong>,
+    and I won't pretend it runs out of the box.</p>
+
+    <a class="btn" href="dadpunk-nowplaying-v1.0.zip" download>DOWNLOAD ZIP ↓</a>
+
+    <div class="check"><strong>SHA-256</strong><br>9ed243580bd84d62c7378749a126f53c7c119b3ced7fcaacd3f6daa49427751c</div>
+
+    <h3>What it takes to run</h3>
+    <ul>
+      <li><strong>TouchDesigner 2025+</strong> gets you a printed sleeve reacting to your audio input. Run <code>demo/seed_demo.sh</code> first, or the plate is black — the image is the subject.</li>
+      <li><strong>macOS + Apple Music</strong> gets you the real sleeve and the real type, via an included poller.</li>
+      <li><strong>The AI restyle</strong> needs your own StreamDiffusion checkout, SD1.5 + LCM, and style LoRAs. Several GB I can't ship.</li>
+    </ul>
+
+    <h3>What's in it</h3>
+    <ul>
+      <li>TouchDesigner project, frame-loop DAT and print shader also as plain text</li>
+      <li>Lane server with live <code>delta</code> and denoise-window endpoints</li>
+      <li>Apple Music poller, audio→generation sidecar, vision sidecar, watchdog</li>
+      <li>A PatchDeck patch component, built to that interface's import contract</li>
+      <li>Demo seed with a licence-free placeholder sleeve</li>
+    </ul>
+
+    <div class="note">
+      The vision loop in this rig describes its own output, which invites drift. The
+      prompt clause it writes sits at the lowest priority for that reason. Wide denoise
+      windows at loud moments change about 84% of pixels — dramatic, and sometimes the
+      sleeve loses its identity. That trade was tuned by ear, not by metric.
+    </div>
+
+    <p class="check">Built on a Mac in Budgewoi, NSW, with AI assistance — the code, the
+    shader and most of this text were written in collaboration with a local-first agent
+    stack. Credits for the third-party pieces are in the README.</p>
+  </div>
+
+  <footer>
+    Code is MIT. Models, LoRAs and TouchDesigner are not included and not mine to give.
+    Album artwork stays with whoever owns it — this rig reads what you're playing and
+    ships none of it. <a href="/">← back to the site</a>
+  </footer>
+
+</div>
+</body>
+</html>
